@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Check and decode a list of Indian CINs and LLPINs." />
+  <title>CIN and LLPIN checker</title>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>CIN and LLPIN checker</h1>
+      <p>Paste company or LLP numbers to see which are correctly formed and what each one means.</p>
+    </header>
+
+    <section class="panel">
+      <label for="input">Numbers: one per line, or paste them any way</label>
+      <textarea id="input" rows="8" spellcheck="false" autocomplete="off" autocapitalize="characters"
+        placeholder="L17110MH1973PLC019786&#10;AAB-1234"></textarea>
+      <div class="actions">
+        <button id="sample" type="button" class="primary">Try an example</button>
+        <button id="clear" type="button">Clear</button>
+        <span>Checked in your browser. Nothing is uploaded.</span>
+      </div>
+    </section>
+
+    <section id="empty" class="empty">
+      <h2>Results appear here as you type</h2>
+      <p><b>CIN</b>: 21 characters, for companies. <b>LLPIN</b>: like AAA-1234, for LLPs.</p>
+    </section>
+
+    <section id="output" hidden aria-live="polite">
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter results">
+          <button type="button" data-filter="all">All <b></b></button>
+          <button type="button" data-filter="valid">Valid <b></b></button>
+          <button type="button" data-filter="invalid">Invalid <b></b></button>
+        </div>
+        <button id="download" type="button">Download CSV</button>
+      </div>
+      <p id="limit" class="note" hidden></p>
+      <p id="none" hidden>Nothing in this group.</p>
+      <ul id="list" class="list"></ul>
+      <button id="more" type="button" hidden></button>
+    </section>
+
+    <footer>
+      This checks how a number is formed. It does not confirm that the company or LLP exists or is active.
+      Verify important cases on the MCA portal.
+    </footer>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
