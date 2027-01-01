@@ -32,3 +32,33 @@ I've assumed your **CinChecker validates Indian company CINs** (Corporate Identi
 The expected messages are suggestions, so match them to what your app actually shows, and run each case once before recording. If your checker also looks up real company records, cases 1–4 may show "not found". For the success shot, use a real CIN you're allowed to display, such as your own company's.
 
 If CinChecker checks something else, tell me what it takes as input and I'll redo the cases.
+
+---
+
+## You
+
+also give llpin examples
+
+---
+
+## Claude
+
+LLPIN (LLP Identification Number) is **3 letters, a hyphen, then 4 digits**, such as `AAB-1234`.
+
+| # | Scenario | Input | Expected result |
+|---|---|---|---|
+| 1 | Valid LLPIN | `AAB-1234` | Valid |
+| 2 | Another valid one | `ACA-9876` | Valid |
+| 3 | Lowercase input | `aab-1234` | Valid (auto-capitalised) |
+| 4 | Spaces before and after | `  AAB-1234  ` | Valid (spaces trimmed) |
+| 5 | Missing hyphen | `AAB1234` | Invalid format (or auto-add it, if your app does that) |
+| 6 | Only 2 letters | `AB-1234` | Invalid format |
+| 7 | Only 3 digits | `AAB-123` | Invalid format |
+| 8 | 5 digits | `AAB-12345` | Invalid format |
+| 9 | Number in letter part | `A1B-1234` | Invalid format |
+| 10 | Letter in number part | `AAB-12C4` | Invalid format |
+| 11 | Wrong separator | `AAB/1234` | Invalid format |
+
+These are made-up values that may match real LLPs, so a live lookup could return an actual record. Check what appears on screen before recording.
+
+**One fix to the CIN list:** now that it's 2027, case 11 is no longer a future year. Use `U72200KA2028PTC123456` instead.
