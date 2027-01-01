@@ -1,7 +1,7 @@
 import { parse, tidy } from './parser';
 
 // Shapes are deliberately loose (any state or type letters), so wrong codes still get separated.
-const SHAPE = /[LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}|(?<![A-Z])[A-Z]{3}[-‐-―]?\d{4}(?!\d)/gi;
+const SHAPE = /[A-Z][A-Z0-9]{20}|(?<![A-Z])[A-Z]{3}[-‐-―]?[A-Z0-9]{4}/gi;
 const LLPIN_WORD = /^[A-Z]{3}[-‐-―]?\d{4}$/i;
 const FILLER = /^(?:cin|llpin|no\.?|number|and|&|[:#=\-–•*]+|\d{1,5}[.)])[:#]?$/i;
 const MAX_PARTS = 8; // most pieces one spaced-out number is typed in
